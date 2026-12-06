@@ -1,4 +1,4 @@
-# Salvar el cielo — web autónoma
+# Save the Sky — web autónoma
 
 Abre `index.html` para entrar en CONTINUUM.
 

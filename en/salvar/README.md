@@ -4,7 +4,7 @@ Abre `index.html` para entrar en CONTINUUM.
 
 La experiencia incluye todas las secciones corporativas, interacciones,
 formulario de reserva, fallo progresivo y transición al archivo recuperado de
-Campo la Carrera.
+Racefield.
 
 ## Estructura
 

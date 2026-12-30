@@ -81,6 +81,12 @@ window.__ikemenBootLog = [];
 			await window.__ikemenLoader.applyStoredOverlay(setStatus, setProgress);
 		}
 
+        // A saved 1.0 configuration can override default 1.1 settings.
+        // Query flags let the player choose a loading profile without wiping saves.
+        const params = new URLSearchParams(location.search);
+        if (params.get("seguro") === "1" || params.get("rapido") === "1") {
+            await sfSetLoadingProfile(params.get("seguro") === "1");
+        }
 		globalThis.process.chdir("/ikemen");
 
 		setStatus("Cargando motor… (" + (mode === "lazy" ? "carga progresiva" : "recursos descargados") + ")");

@@ -8,7 +8,7 @@
   const nativeFetch = window.fetch.bind(window);
   const target = new URL("content.zip", document.baseURI).href;
   const cache = new Map(), pending = new Map();
-  const maxCached = 4;
+  const maxCached = 6;
   async function part(i) {
     if (cache.has(i)) {
       const b=cache.get(i); cache.delete(i); cache.set(i,b); return b;

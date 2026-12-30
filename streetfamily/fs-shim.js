@@ -908,4 +908,16 @@
 	globalThis.mountZipBuffer = mountZipBuffer;
 	globalThis.mountZipIndex = mountZipIndex;
 	globalThis.prefetchLazy = prefetchLazy;
+    globalThis.sfSetLoadingProfile = async function (safe) {
+        const path = "/ikemen/save/config.ini";
+        const node = getNode(path).node;
+        if (node.lazy) await hydrate(node, path);
+        const decoder = new TextDecoder("utf-8");
+        const config = decoder.decode(fileData(node));
+        const value = safe ? "0" : "1";
+        const updated = config.replace(/^(\s*(?:BootLoadingMode|VsScreenLoading)\s*=\s*)[012](?=[ \t\r]*$)/gm,
+            (_, key) => key + value);
+        writeFileAt(path, new TextEncoder().encode(updated), false);
+    };
+
 })();

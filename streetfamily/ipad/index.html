@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Street Family">
+<title>Street Family 1.1 iPad</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" href="../icon.png">
+<style>
+*{box-sizing:border-box}html{background:#08090c;color:#f6f7fa;font:16px/1.5 system-ui,-apple-system,sans-serif}
+body{min-height:100dvh;margin:0;padding:24px;padding-top:max(24px,env(safe-area-inset-top));display:grid;place-items:center}
+main{width:min(100%,520px);padding:24px;background:#14151b;border:1px solid #30313b;border-radius:20px;box-shadow:0 12px 45px #0005}
+header{display:flex;align-items:center;gap:14px}img{border-radius:16px;width:72px;height:72px}h1{font-size:24px;line-height:1.16;margin:0}p{margin:12px 0}.muted{color:#aab0bc;font-size:14px}
+button,a.play{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;font:600 16px system-ui;text-align:center;background:#e33c4a;color:white;text-decoration:none;cursor:pointer}
+button.secondary,a.secondary{background:#242730;border:1px solid #393d48;color:#f5f5f5}button:disabled{opacity:.5;cursor:default}
+progress{width:100%;height:13px;accent-color:#e33c4a}#state{min-height:3em}#detail{font-variant-numeric:tabular-nums}#error{color:#ffb1b8;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}.good{color:#78db9a}small{font-size:12px}.row{display:flex;gap:10px}.row button{flex:1}
+</style>
+</head>
+<body><main>
+<header><img src="../icon.png" alt=""><div><h1>Street Family 1.1</h1><span class="muted">Edición iPad · Sin conexión</span></div></header>
+<p id="install" class="muted" hidden>En Safari, pulsa Compartir → Añadir a pantalla de inicio. Después abre el icono instalado y descarga el juego desde allí.</p>
+<p id="state" role="status" aria-live="polite">Preparando el instalador…</p>
+<progress id="progress" value="0" max="1"></progress><p id="detail" class="muted"></p>
+<p id="error" role="alert" hidden></p>
+<button id="download" disabled>Descargar juego completo</button>
+<button id="pause" class="secondary" hidden>Pausar descarga</button>
+<a id="play" class="play" href="juego.html" hidden>Jugar</a>
+<a id="safe" class="play secondary" href="juego.html?seguro=1" hidden>Jugar en modo seguro</a>
+<p id="note" class="muted">Mantén esta pantalla abierta durante la descarga. Si se interrumpe, podrás continuar desde donde quedaste.</p>
+</main><script src="offline-assets.js"></script><script src="offline-core.js"></script><script src="offline.js"></script></body></html>

@@ -868,14 +868,15 @@
 	// Hydrate every still-lazy file under mountPoint whose relative path
 	// starts with one of prefixes (case-insensitive), a few in parallel.
 	// onProgress(doneBytes, totalBytes) counts compressed bytes.
-	async function prefetchLazy(mountPoint, prefixes, onProgress) {
+	async function prefetchLazy(mountPoint, prefixes, onProgress, excludePrefixes = []) {
 		mountPoint = absPath(mountPoint);
 		const lows = prefixes.map((p) => p.toLowerCase());
+		const exclusions = excludePrefixes.map((p) => p.toLowerCase());
 		const queue = [];
 		(function walk(dir, rel) {
 			for (const [name, node] of dir.children) {
 				if (node.type === "dir") walk(node, rel + name + "/");
-				else if (node.lazy && lows.some((p) => (rel + name).toLowerCase().startsWith(p))) {
+				else if (node.lazy && lows.some((p) => (rel + name).toLowerCase().startsWith(p)) && !exclusions.some((p) => (rel + name).toLowerCase().startsWith(p))) {
 					queue.push({ path: mountPoint + "/" + rel + name, node, n: node.lazy.compSize });
 				}
 			}

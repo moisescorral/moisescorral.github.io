@@ -66,7 +66,7 @@ window.__ikemenBootLog = [];
 						setProgress(done / total);
 						setStatus("Descargando datos iniciales… " + fmtMB(done) + " / " + fmtMB(total));
 					}
-				});
+				}, ["data/streetfamily/intros/", "data/streetfamily/endings/", "data/streetfamily/credits/"]);
 				const st = globalThis.__fsLazyStats;
 				console.log("fs: boot prefetch done, " + st.hydrated + "/" + st.files + " files hydrated (" + fmtMB(st.hydratedBytes) + " of " + fmtMB(st.bytes) + ")");
 			} else {
@@ -87,14 +87,28 @@ window.__ikemenBootLog = [];
 		const go = new Go();
 		go.argv = ["ikemen"];
 		let result;
-		try {
-			result = await WebAssembly.instantiateStreaming(fetch("ikemen.wasm"), go.importObject);
-		} catch (e) {
-			// Fallback for servers without application/wasm MIME.
-			const resp = await fetch("ikemen.wasm");
-			if (!resp.ok) throw new Error("ikemen.wasm: HTTP " + resp.status);
-			result = await WebAssembly.instantiate(await resp.arrayBuffer(), go.importObject);
-		}
+        try {
+            // Payload compressed once. Some hosts automatically decode .gz;
+            // recognize the WASM header and avoid double decompression.
+            const resp = await fetch("ikemen.wasm.gz");
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            let bytes = new Uint8Array(await resp.arrayBuffer());
+            if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+                bytes = new Uint8Array(await new Response(
+                    new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))
+                ).arrayBuffer());
+            }
+            result = await WebAssembly.instantiate(bytes, go.importObject);
+        } catch (e) {
+            console.warn("Motor comprimido no disponible; usando el original.", e);
+            try {
+                result = await WebAssembly.instantiateStreaming(fetch("ikemen.wasm"), go.importObject);
+            } catch (_) {
+                const resp = await fetch("ikemen.wasm");
+                if (!resp.ok) throw new Error("ikemen.wasm: HTTP " + resp.status);
+                result = await WebAssembly.instantiate(await resp.arrayBuffer(), go.importObject);
+            }
+        }
 
 		overlay.classList.add("hidden");
 		showControlsHint();
